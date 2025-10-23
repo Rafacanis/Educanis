@@ -1,0 +1,22 @@
+{% extends "_admin_base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<h1 class="content-title">Dashboard</h1>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <h3>Total de Professores</h3>
+        <p>{{ total_professores }}</p>
+    </div>
+    <div class="dashboard-card">
+        <h3>Total de Matérias Cadastradas</h3>
+        <p>{{ total_materias }}</p>
+    </div>
+    <div class="dashboard-card">
+        <h3>Grades Geradas</h3>
+        <p>{{ total_grades }}</p>
+    </div>
+</div>
+{% endblock %}

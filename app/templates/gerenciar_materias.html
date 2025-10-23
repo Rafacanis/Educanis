@@ -1,0 +1,41 @@
+{% extends "_admin_base.html" %}
+
+{% block title %}Gerenciar Matérias{% endblock %}
+
+{% block admin_content %}
+<h1 class="content-title">Gerenciar Matérias e Demanda Semanal</h1>
+
+<div class="content-box">
+    <h2>Matérias Fixas do Cursinho</h2>
+    <p>As matérias são fixas no sistema. Você pode ajustar a demanda (número de aulas por semana) que o algoritmo de geração de grade tentará alocar.</p>
+    
+    {% if materias %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Matéria</th>
+                <th>Demanda Semanal (Aulas)</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for materia in materias %}
+            <tr>
+                <td><strong>{{ materia.nome }}</strong></td>
+                <form action="{{ url_for('atualizar_demanda_materia', materia_id=materia.id) }}" method="post">
+                    <td>
+                        <input type="number" name="demanda_semanal" value="{{ materia.demanda_semanal }}" min="0" max="10" class="input-small">
+                    </td>
+                    <td>
+                        <button type="submit" class="btn btn-primary btn-small">Atualizar</button>
+                    </td>
+                </form>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhuma matéria cadastrada. (Execute o script de pré-população no flask shell).</p>
+    {% endif %}
+</div>
+{% endblock %}

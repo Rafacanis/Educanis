@@ -1,0 +1,61 @@
+{% extends "_admin_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<h1 class="content-title">{{ title }}</h1>
+
+<form action="{{ url_for('editar_professor', professor_id=professor.id) }}" method="post">
+    <div class="content-box">
+        <h2>Informações e Matérias</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" value="{{ professor.nome }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" value="{{ professor.email }}" required>
+            </div>
+            <div class="form-group grid-full-width">
+                <label>Matérias que Leciona</label>
+                <div class="checkbox-group">
+                    {% for materia in todas_as_materias %}
+                    <label>
+                        <input type="checkbox" name="materias" value="{{ materia.id }}"
+                               {% if materia.id in materias_do_professor_ids %}checked{% endif %}>
+                        {{ materia.nome }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2>Disponibilidade Semanal</h2>
+        <div class="availability-grid">
+            <div class="grid-header"></div> {# Canto superior esquerdo vazio #}
+            {% for horario in horarios %}
+                <div class="grid-header">{{ horario }}</div>
+            {% endfor %}
+
+            {% for dia in dias_semana %}
+                <div class="grid-header">{{ dia }}</div>
+                {% for horario in horarios %}
+                    {% set chave = dia + '_' + horario %} {# Ex: 'Segunda-feira_19:00' #}
+                    <label class="availability-cell">
+                        <input type="checkbox" name="disponibilidades" value="{{ chave }}"
+                               {% if chave in disponibilidades_atuais %}checked{% endif %}>
+                    </label>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        <small class="help-text">Selecione todos os dias e horários em que o professor está disponível para dar aula.</small>
+    </div>
+
+    <div class="form-actions" style="margin-top: 20px; border-top: none; background: none; box-shadow: none; padding: 0;">
+        <a href="{{ url_for('gerenciar_professores') }}" class="btn btn-secondary">Voltar para a Lista</a>
+        <button type="submit" class="btn btn-primary">Salvar Todas as Alterações</button>
+    </div>
+</form>
+{% endblock %}

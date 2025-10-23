@@ -1,0 +1,71 @@
+{% extends "_admin_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<h1 class="content-title">{{ title }} (Status: <span class="badge {{ 'badge-success' if grade.status == 'Publicada' else 'badge-info' }}">{{ grade.status }}</span>)</h1>
+{% if grade.data_publicacao %}
+    <p style="margin-top: -20px; margin-bottom: 20px;">Publicada em: {{ grade.data_publicacao.strftime('%d/%m/%Y às %H:%M') }}</p>
+{% endif %}
+
+<div class="content-box">
+    <h2>Ações da Grade</h2>
+    <div class="button-group">
+        <form action="{{ url_for('gerar_grade_automatica_route', grade_id=grade.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-info" {% if grade.status == 'Publicada' %}disabled title="Reverta para rascunho para gerar novamente"{% endif %}
+                    onclick="return confirm('Isso irá apagar a grade atual e tentar gerar uma nova. Deseja continuar?');">
+                Gerar Grade Automática
+            </button>
+        </form>
+        
+        <form action="{{ url_for('publicar_grade', grade_id=grade.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-success" {% if grade.status == 'Publicada' %}disabled{% endif %}
+                    onclick="return confirm('Tem certeza que deseja publicar esta grade? Isso enviará e-mails aos professores.');">
+                Publicar e Notificar Professores
+            </button>
+        </form>
+        
+        <form action="{{ url_for('reverter_rascunho', grade_id=grade.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-warning" {% if grade.status == 'Rascunho' %}disabled{% endif %}>
+                Reverter para Rascunho
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="content-box">
+    <h2>Grade Semanal</h2>
+    <div class="grade-table-container">
+        <table class="data-table grade-table">
+            <thead>
+                <tr>
+                    <th>Horário</th>
+                    {% for dia in dias_semana %}
+                    <th>{{ dia }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for horario in horarios_aula %}
+                <tr>
+                    <td><strong>{{ horario }}</strong></td>
+                    {% for dia in dias_semana %}
+                    <td>
+                        {% set aula = grade_data[dia][horario] %}
+                        {% if aula %}
+                            <div class="aula-card">
+                                <p class="materia">{{ aula.materia.nome }}</p>
+                                <p class="professor">({{ aula.professor.nome }})</p>
+                                {# Não há mais edição manual ou remoção rápida aqui #}
+                            </div>
+                        {% else %}
+                            <div class="slot-vazio">-</div>
+                        {% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+# Ambiente Virtual
+venv/
+.venv/
+
+# Arquivos de Banco de Dados
+app.db
+*.sqlite
+*.sqlite3
+
+# Arquivos de cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Arquivos de IDE (ex: VSCode)
+.vscode/
+
+# Arquivos de Senhas e Configurações
+# IMPORTANTE: Nunca envie suas senhas!
+config.py
+*.env
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

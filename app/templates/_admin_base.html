@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <aside class="sidebar">
+        <h2>Educanis Admin</h2>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+            <li><a href="{{ url_for('gerenciar_professores') }}" class="{% if active_page == 'professores' %}active{% endif %}">Professores</a></li>
+            <li><a href="{{ url_for('gerenciar_materias') }}" class="{% if active_page == 'materias' %}active{% endif %}">Matérias</a></li>
+            <li><a href="{{ url_for('gerenciar_grades') }}" class="{% if active_page == 'grades' %}active{% endif %}">Grade Horária</a></li>
+        </ul>
+        <div class="logout-button">
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </div>
+    </aside>
+    <div class="content-area">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block admin_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

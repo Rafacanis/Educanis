@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Sua Grade de Aulas EduCanis</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f4f7f6; }
+        .email-wrapper { max-width: 680px; margin: 20px auto; background-color: #ffffff; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+        .header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px; }
+        .content p { margin-bottom: 15px; }
+        .grade-table { width: 100%; border-collapse: collapse; margin-top: 25px; margin-bottom: 25px; }
+        .grade-table th, .grade-table td { border: 1px solid #dfe6e9; padding: 10px; text-align: center; font-size: 14px; }
+        .grade-table th { background-color: #f8f9fa; color: #495057; font-weight: bold; }
+        .grade-table td { min-height: 50px; vertical-align: middle; }
+        .aula-card { background-color: #e0f7fa; border-left: 4px solid #00bcd4; padding: 8px; border-radius: 4px; text-align: center; }
+        .aula-card .materia { font-weight: bold; display: block; color: #007bff; }
+        .no-aula { color: #b0bec5; font-style: italic; font-size: 0.9em; }
+        .footer { margin-top: 30px; padding: 20px; font-size: 0.85em; color: #7f8c8d; text-align: center; background-color: #ecf0f1; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="header">
+            <h1>EduCanis - Grade de Aulas</h1>
+        </div>
+        <div class="content">
+            <h2>Prezado(a) Professor(a) {{ professor_nome }},</h2>
+            <p>A grade de aulas para o período de <strong>{{ grade_mes_referencia }}</strong> foi publicada.</p>
+            <p>Abaixo estão as aulas que foram alocadas para você nesta grade:</p>
+
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>Horário</th>
+                        {% for dia in dias_semana %}
+                        <th>{{ dia.replace('-feira','') }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for horario_aula in horarios_aula %}
+                    <tr>
+                        <td><strong>{{ horario_aula }}</strong></td>
+                        {% for dia_semana in dias_semana %}
+                        <td>
+                            {# --- LÓGICA DE BUSCA CORRIGIDA --- #}
+                            {# 1. Acessa a lista de aulas para o dia (ex: grade_por_dia['Segunda-feira']) #}
+                            {# 2. Filtra essa lista procurando um item onde o atributo 'horario' seja igual ao 'horario_aula' atual #}
+                            {# 3. Pega o primeiro (e único) item encontrado #}
+                            {% set aula_alocada = grade_por_dia[dia_semana] | selectattr('horario', 'equalto', horario_aula) | first %}
+                            
+                            {% if aula_alocada %}
+                                <div class="aula-card">
+                                    <span class="materia">{{ aula_alocada.materia }}</span>
+                                </div>
+                            {% else %}
+                                <span class="no-aula">Livre</span>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p>Caso tenha alguma dúvida ou precise de ajustes, por favor, entre em contato com a administração do cursinho.</p>
+            <p>Agradecemos imensamente sua colaboração!</p>
+            <p>Atenciosamente,<br>Equipe EduCanis</p>
+        </div>
+        <div class="footer">
+            Este é um e-mail automático. Por favor, não responda.
+        </div>
+    </div>
+</body>
+</html>
